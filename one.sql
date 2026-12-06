@@ -24,3 +24,26 @@ VALUES
 
 select * from students;
 
+-- UPDATE AND DELETE
+
+Update students
+set city = "Parola"
+where studentID = 106;
+
+select * from students where Studentid = 106;
+
+update students
+set marks = 99.99
+where name = 'Priya Sharma';
+
+select * from students where name = 'Priya Sharma';
+
+delete from students
+where studentID = 107;
+
+select *  from students;
+
+delete from students where city = "rajkot" and name = "dev joshi";
+-- id 107 deleted
+select * from students;
+
