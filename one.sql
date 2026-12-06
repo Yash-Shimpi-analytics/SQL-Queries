@@ -47,3 +47,26 @@ delete from students where city = "rajkot" and name = "dev joshi";
 -- id 107 deleted
 select * from students;
 
+DESCRIBE Students;  
+
+-- Alter Queries
+
+alter table students add gender varchar(10);
+alter table students MODIFY age smallint;
+alter TABLE students rename COLUMN Mo_no to Contact;
+alter table student drop column age;
+
+select * from students limit 3;
+select * from students limit 3 offset 2;
+
+-- SQL operators
+select * from students where marks between 70 AND 90;
+select * from students where city in ("Ahmedabad", "surat");
+select * from students where city not in ("Ahmedabad", "surat");
+select * from students where name like 'R%';
+select * from students where name like '%i';
+select * from students where name like '%R%';
+
+select * from students where city is null;
+select * from students where city is not null;
+
