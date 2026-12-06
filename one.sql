@@ -70,3 +70,39 @@ select * from students where name like '%R%';
 select * from students where city is null;
 select * from students where city is not null;
 
+-- aggregation function
+select count(*) from students;
+select sum(marks) from students;
+select avg(marks) from students;
+select MIN(marks) from students;
+select max(marks) from students;
+select ROUND(avg(marks), 2) from students;
+
+-- groupby
+
+-- we need to insert some more students for group by query
+INSERT INTO students (StudentID, Name, email, contact, Marks, City, subjects)
+VALUES
+    (108, 'Ishaan Mehta', 'ishaan.mehta@example.com', '9876123450', 81.40, 'Surat', 'Physics'),
+    (109, 'Diya Shah', 'diya.shah@example.com', '9823987654', 90.25, 'Surat', 'Computer Science'),
+    (110, 'Vihaan Trivedi', 'vihaan.trivedi@example.com', '9712876543', 74.60, 'Ahmedabad', 'Mathematics'),
+    (111, 'Kavya Kulkarni', 'kavya.kulkarni@example.com', '9901765432', 86.90, 'Mumbai', 'Data Science'),
+    (112, 'Arjun Rao', 'arjun.rao@example.com', '9654654321', 79.30, 'Mumbai', 'Economics'),
+    (113, 'Sneha Bhatt', 'sneha.bhatt@example.com', '9845543210', 93.80, 'Ahmedabad', 'Chemistry'),
+    (114, 'Yash Parmar', 'yash.parmar@example.com', '9898432109', 67.50, 'Vadodara', 'English');
+
+select * from students;
+
+select city, count(*) as total
+from students
+group by city;
+
+select city, sum(marks) as total_marks
+from students
+group by city;
+
+select city, count(*) as total
+from students
+group by city
+having count(*) > 1;
+
