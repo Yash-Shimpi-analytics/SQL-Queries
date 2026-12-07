@@ -54,7 +54,8 @@ DESCRIBE Students;
 alter table students add gender varchar(10);
 alter table students MODIFY age smallint;
 alter TABLE students rename COLUMN Mo_no to Contact;
-alter table student drop column age;
+alter table students drop column age;
+alter table students drop column gender;
 
 select * from students limit 3;
 select * from students limit 3 offset 2;
@@ -106,3 +107,28 @@ from students
 group by city
 having count(*) > 1;
 
+
+
+-- subqueries
+
+select * from students where marks > (select avg(marks) from students);
+select * from students where city in (select city from students where city = "surat")
+
+
+Create table students_data(
+    studentID int primary key,
+    name varchar(50) not null,
+    course_id int
+);
+
+create table coruses (
+    course_id int primary key,
+    course_name varchar(50)
+);
+
+
+insert into coruses (course_id, course_name) VALUES
+(101, "Python"),
+(102, "SQL"),
+(103, "EDA"),
+(104, "Power BI")
